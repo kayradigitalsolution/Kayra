@@ -304,6 +304,36 @@ details[open] .faq-icon {
   color: var(--color-ink);
   margin-top: 2.2em;
 }
+.prose-kayra h3,
+.prose-kayra h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--color-ink);
+  margin-top: 1.8em;
+}
+.prose-kayra h3 {
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+}
+.prose-kayra h4 {
+  font-size: 1.1rem;
+}
+.prose-kayra ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose-kayra ol li + li {
+  margin-top: 0.6em;
+}
+.prose-kayra ol li::marker {
+  color: var(--color-red);
+  font-weight: 700;
+}
+.prose-kayra strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
 .prose-kayra ul {
   padding-left: 0;
   list-style: none;

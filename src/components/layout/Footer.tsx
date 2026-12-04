@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
-import { nav, site, activeSocials, whatsappLink } from "@/lib/site";
+import { nav, site } from "@/lib/site";
+import { getSiteSettings, whatsappHref } from "@/lib/data/settings";
 import { services } from "@/lib/services";
 import { Logo } from "./Logo";
 
-export function Footer() {
-  const wa = whatsappLink();
-  const { email, phone, address } = site.contact;
+export async function Footer() {
+  const settings = await getSiteSettings();
+  const wa = whatsappHref(settings);
+  const { email, phone, address, socials: activeSocials } = settings;
   const hasContact = Boolean(email || phone || address || wa);
 
   return (
@@ -19,7 +21,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo className="h-10 w-auto" />
             <p className="mt-6 max-w-sm leading-relaxed text-white/60">
-              A creative digital growth agency building premium websites and performance-driven marketing that helps businesses grow.
+              {settings.companyDescription}
             </p>
             {activeSocials.length > 0 && (
               <ul className="mt-8 flex flex-wrap gap-3" aria-label="Social media">
@@ -111,7 +113,7 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-8 text-sm text-white/45 md:flex-row">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p>Creative Digital Growth Agency</p>
+          <p>{settings.footerText}</p>
         </div>
       </div>
     </footer>

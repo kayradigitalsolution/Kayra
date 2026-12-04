@@ -4,10 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { blogCategories, formatDate, readingTime, type BlogCategory, type Post } from "@/lib/posts";
+import { blogCategories, formatDate, readingTime, type BlogCategory, type Article } from "@/lib/posts";
 import { BlogCard } from "./BlogCard";
 
-export function BlogIndex({ posts }: { posts: Post[] }) {
+export function BlogIndex({ posts }: { posts: Article[] }) {
   const [category, setCategory] = useState<BlogCategory | "All">("All");
   const [query, setQuery] = useState("");
   const q = useDeferredValue(query.trim().toLowerCase());
@@ -31,7 +31,9 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
       {featured && !filtering && (
         <article className="group relative grid overflow-hidden rounded-[32px] bg-navy text-white lg:grid-cols-2">
           <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[460px]">
-            <Image src={featured.cover} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-105" unoptimized={featured.cover.endsWith(".svg")} />
+            {featured.cover && (
+              <Image src={featured.cover} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-expo)] group-hover:scale-105" unoptimized={featured.cover.endsWith(".svg")} />
+            )}
           </div>
           <div className="flex flex-col justify-center p-8 md:p-14">
             <div className="flex flex-wrap items-center gap-3 text-sm text-white/60">

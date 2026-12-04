@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { nav, activeSocials } from "@/lib/site";
+import { nav } from "@/lib/site";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/Button";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { gsap } from "@/lib/gsap";
 
-export function Nav() {
+export function Nav({ socials, offsetTop = false }: { socials: { label: string; url: string }[]; offsetTop?: boolean }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -81,7 +81,8 @@ export function Nav() {
         Skip to content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-expo)] ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
+        style={{ top: offsetTop && !scrolled ? 40 : 0 }}
+        className={`fixed inset-x-0 z-50 transition-[transform,top] duration-500 ease-[var(--ease-expo)] ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className={`mx-auto transition-all duration-500 ease-[var(--ease-expo)] ${scrolled ? "max-w-6xl px-3 pt-3" : "max-w-[1400px] px-5 pt-5 md:px-8"}`}>
           <nav
@@ -159,9 +160,9 @@ export function Nav() {
         </ul>
         <div className="relative mt-auto pt-10">
           <Button href="/contact">Let&apos;s Talk</Button>
-          {activeSocials.length > 0 && (
+          {socials.length > 0 && (
             <ul className="mt-8 flex flex-wrap gap-5 text-sm text-white/60">
-              {activeSocials.map((s) => (
+              {socials.map((s) => (
                 <li key={s.label}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                     {s.label}

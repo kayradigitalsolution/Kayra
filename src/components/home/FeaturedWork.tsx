@@ -1,11 +1,11 @@
-import { featuredProjects, projects } from "@/lib/projects";
+import { getFeaturedProjects } from "@/lib/data/projects";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 
-export function FeaturedWork() {
-  const list = featuredProjects.length ? featuredProjects : projects.slice(0, 4);
+export async function FeaturedWork() {
+  const list = await getFeaturedProjects(4);
   return (
     <section aria-label="Featured portfolio" className="relative bg-offwhite py-28 md:py-40">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">

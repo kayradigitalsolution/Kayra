@@ -1,11 +1,13 @@
 import { Button } from "@/components/ui/Button";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Reveal } from "@/components/motion/Reveal";
+import { getSiteSettings } from "@/lib/data/settings";
 
-export function CTASection({
-  title = "Ready to Build Something Great?",
-  text = "Let's create a digital experience that moves your business forward.",
-  cta = "Start Your Project",
+/** Without props it uses the homepage CTA text managed in Website Settings. */
+export async function CTASection({
+  title: titleProp,
+  text: textProp,
+  cta: ctaProp,
   href = "/contact",
 }: {
   title?: string;
@@ -13,6 +15,10 @@ export function CTASection({
   cta?: string;
   href?: string;
 }) {
+  const { cta: defaults } = await getSiteSettings();
+  const title = titleProp ?? defaults.title;
+  const text = textProp ?? defaults.text;
+  const cta = ctaProp ?? defaults.button;
   return (
     <section aria-labelledby="cta-title" className="bg-offwhite px-3 py-3 md:px-5 md:py-5">
       <div className="grain relative isolate overflow-hidden rounded-[32px] bg-navy px-6 py-24 text-center text-white md:rounded-[48px] md:py-36">

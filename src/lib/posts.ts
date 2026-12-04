@@ -192,30 +192,51 @@ export const posts: Post[] = [
   },
 ];
 
-export function readingTime(post: Post) {
-  const words = post.content
-    .map((b) => (b.type === "ul" ? b.items.join(" ") : b.text))
-    .join(" ")
-    .split(/\s+/).length + post.title.split(/\s+/).length;
+/** A blog article as the website renders it (from Supabase or the static fallback). */
+export type Article = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string; // ISO date or timestamp
+  author: string;
+  cover: string | null;
+  featured: boolean;
+  /** Markdown */
+  body: string;
+  seoTitle?: string | null;
+  metaDescription?: string | null;
+};
+
+export function blocksToMarkdown(blocks: Block[]) {
+  return blocks
+    .map((b) =>
+      b.type === "h2" ? `## ${b.text}` : b.type === "p" ? b.text : b.type === "quote" ? `> ${b.text}` : b.items.map((i) => `- ${i}`).join("\n"),
+    )
+    .join("\n\n");
+}
+
+/** The original launch articles, used until Supabase is connected. */
+export const staticArticles: Article[] = [...posts]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt,
+    category: p.category,
+    date: p.date,
+    author: p.author,
+    cover: p.cover,
+    featured: Boolean(p.featured),
+    body: blocksToMarkdown(p.content),
+  }));
+
+export function readingTime(article: { title: string; body: string }) {
+  const words = (article.title + " " + article.body.replace(/[#>*_`\[\]()!-]/g, " ")).split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
 }
 
 export function formatDate(iso: string) {
-  return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const d = iso.length === 10 ? new Date(iso + "T00:00:00+05:30") : new Date(iso);
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 }
-
-export function getPost(slug: string) {
-  return posts.find((p) => p.slug === slug);
-}
-
-export function relatedPosts(post: Post, count = 3) {
-  const same = posts.filter((p) => p.slug !== post.slug && p.category === post.category);
-  const others = posts.filter((p) => p.slug !== post.slug && p.category !== post.category);
-  return [...same, ...others].slice(0, count);
-}
-
-export const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));

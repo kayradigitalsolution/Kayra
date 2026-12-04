@@ -1,6 +1,10 @@
 /**
  * Central business information.
  *
+ * Once Supabase is connected, contact details, socials, footer and CTA text are
+ * managed in Admin → Website Settings (see src/lib/data/settings.ts). The values
+ * below are only used before Supabase is configured.
+ *
  * IMPORTANT: Only real, verified details belong here. Every contact field is
  * intentionally `null` until the business supplies it. The UI hides anything
  * that is `null`, so nothing invented is ever shown to visitors.
@@ -43,12 +47,3 @@ export const nav = [
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
-
-export const activeSocials: { label: string; url: string }[] = site.socials
-  .filter((s) => Boolean(s.url))
-  .map((s) => ({ label: s.label, url: s.url as string }));
-
-export function whatsappLink(message = "Hi Kayra, I'd like to discuss a project.") {
-  if (!site.contact.whatsapp) return null;
-  return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
-}

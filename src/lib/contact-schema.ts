@@ -22,6 +22,8 @@ export const contactSchema = z.object({
   details: z.string().trim().min(20, "Please tell us a little more (at least 20 characters).").max(5000),
   /** Honeypot — must stay empty. */
   company_website: z.string().max(0).optional().or(z.literal("")),
+  /** Time (ms since epoch) the form was rendered; used to reject instant bot submissions. */
+  started_at: z.coerce.number().int().positive().optional(),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

@@ -7,6 +7,9 @@
  * 2. Add an entry to `realProjects` below with `sample: false`.
  * 3. Once you have real projects, set SHOW_SAMPLE_PROJECTS to false.
  *
+ * Once Supabase is connected, projects are managed in Admin → Portfolio and this
+ * file is no longer used for the public site (see src/lib/data/projects.ts).
+ *
  * The entries in `sampleProjects` are LAYOUT PLACEHOLDERS ONLY. They are
  * clearly labelled "Sample" on the site, are excluded from the sitemap and are
  * marked `noindex`. They do not represent real clients or real work.
@@ -40,6 +43,8 @@ export type Project = {
   featured?: boolean;
   /** True for placeholder entries that must be replaced with real work */
   sample: boolean;
+  gallery?: { url: string; alt: string | null }[];
+  completedOn?: string | null;
 };
 
 export const SHOW_SAMPLE_PROJECTS = true;

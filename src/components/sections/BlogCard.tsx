@@ -1,20 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock } from "lucide-react";
-import { formatDate, readingTime, type Post } from "@/lib/posts";
+import { formatDate, readingTime, type Article } from "@/lib/posts";
 
-export function BlogCard({ post }: { post: Post }) {
+export function BlogCard({ post }: { post: Article }) {
   return (
     <article className="group relative flex h-full flex-col">
       <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-navy">
-        <Image
-          src={post.cover}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-105"
-          unoptimized={post.cover.endsWith(".svg")}
-        />
+        {post.cover && (
+          <Image
+            src={post.cover}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-105"
+            unoptimized={post.cover.endsWith(".svg")}
+          />
+        )}
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-navy backdrop-blur">{post.category}</span>
       </div>
       <div className="mt-6 flex items-center gap-3 text-sm text-muted">
