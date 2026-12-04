@@ -11,7 +11,8 @@ export const site = {
   tagline: "Creative Digital Growth Agency",
   description:
     "Kayra Digital Solution is a creative digital growth agency building premium websites and performance-driven Meta Ads, Google Ads and real estate marketing campaigns that help businesses grow.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // `||` (not `??`) so an empty value falls back instead of breaking `new URL()` at build time.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
 
   contact: {
     email: null as string | null, // e.g. "hello@yourdomain.com"
